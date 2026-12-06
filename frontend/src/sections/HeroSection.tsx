@@ -181,7 +181,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile, animationsEna
               </LiquidGlassButton>
 
               <LiquidGlassButton
-                href={profile.resume_url || '/api/portfolio/resume'}
+                href={
+                  profile.resume_url ||
+                  'https://docs.google.com/document/d/1cBAR_wVhKjz10pbAlkoQP1ecrKS4_wnWjQUrHflze6w/edit?usp=sharing'
+                }
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={onResumeClick}

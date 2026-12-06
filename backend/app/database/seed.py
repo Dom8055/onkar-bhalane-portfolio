@@ -87,7 +87,7 @@ async def seed_database(db: Any) -> None:
                 "secondary_portrait": "/assets/portraits/portrait_editorial_seated_black_suit.webp",
                 "contact_image": "/assets/portraits/portrait_editorial_thoughtful_black_blazer.webp",
                 "hero_background_image": "/assets/backgrounds/hero_portrait_wide_composition.webp",
-                "resume_url": "/api/portfolio/resume",
+                "resume_url": "https://docs.google.com/document/d/1cBAR_wVhKjz10pbAlkoQP1ecrKS4_wnWjQUrHflze6w/edit?usp=sharing",
                 "location": "Nagpur, Maharashtra, India",
                 "email": "obhalane@gmail.com",
                 "phone": "+91 72496 03542",
@@ -752,6 +752,10 @@ async def seed_database(db: Any) -> None:
         for key, val in defaults.items():
             if not profile_doc.get(key):
                 profile_patch[key] = val
+        if not profile_doc.get("resume_url") or profile_doc.get("resume_url") == "/api/portfolio/resume":
+            profile_patch["resume_url"] = (
+                "https://docs.google.com/document/d/1cBAR_wVhKjz10pbAlkoQP1ecrKS4_wnWjQUrHflze6w/edit?usp=sharing"
+            )
         if profile_patch:
             profile_patch["updated_at"] = ts
             await db.profiles.update_one({"_id": profile_doc["_id"]}, {"$set": profile_patch})

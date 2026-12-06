@@ -34,6 +34,7 @@ export const ProfileManager: React.FC = () => {
         secondary_portrait: profile.secondary_portrait,
         contact_image: profile.contact_image,
         hero_background_image: profile.hero_background_image,
+        resume_url: profile.resume_url,
         location: profile.location,
         email: profile.email,
         phone: profile.phone,
@@ -149,27 +150,38 @@ export const ProfileManager: React.FC = () => {
         })}
 
         <div className="glass-panel rounded-2xl p-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-gold-light">Resume PDF</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-gold-light">Resume Link / PDF</p>
           <div className="mt-3 flex flex-col gap-2.5">
-            <a
-              href="/api/portfolio/resume"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs text-ivory hover:text-gold-light"
-            >
-              <FileText className="h-4 w-4 text-gold-light" />
-              Preview Current Resume
-            </a>
-            <label className="inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-xl border border-gold/40 bg-gold/10 px-3 py-2 text-xs font-medium text-gold-light hover:bg-gold/20">
-              <Upload className="h-3.5 w-3.5" />
-              Upload New PDF
-              <input
-                type="file"
-                accept="application/pdf"
-                className="hidden"
-                onChange={(e) => e.target.files?.[0] && handleFileUpload(e.target.files[0], 'resume')}
-              />
-            </label>
+            <input
+              value={profile.resume_url || ''}
+              onChange={(e) => setProfile({ ...profile, resume_url: e.target.value })}
+              placeholder="https://docs.google.com/..."
+              className="w-full rounded-xl border border-hairline bg-obsidian px-3 py-2 text-xs text-ivory outline-none focus:border-gold"
+            />
+            <div className="flex flex-wrap items-center gap-2.5">
+              <a
+                href={
+                  profile.resume_url ||
+                  'https://docs.google.com/document/d/1cBAR_wVhKjz10pbAlkoQP1ecrKS4_wnWjQUrHflze6w/edit?usp=sharing'
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs text-ivory hover:text-gold-light"
+              >
+                <FileText className="h-3.5 w-3.5 text-gold-light" />
+                Open Resume
+              </a>
+              <label className="inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-xl border border-gold/40 bg-gold/10 px-3 py-1.5 text-xs font-medium text-gold-light hover:bg-gold/20">
+                <Upload className="h-3.5 w-3.5" />
+                Upload PDF
+                <input
+                  type="file"
+                  accept="application/pdf"
+                  className="hidden"
+                  onChange={(e) => e.target.files?.[0] && handleFileUpload(e.target.files[0], 'resume')}
+                />
+              </label>
+            </div>
           </div>
         </div>
       </div>

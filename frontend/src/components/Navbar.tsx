@@ -117,7 +117,10 @@ export const Navbar: React.FC<NavbarProps> = ({ profile, settings, onResumeClick
           </LiquidGlassTooltip>
 
           <a
-            href={profile?.resume_url || '/api/portfolio/resume'}
+            href={
+              profile?.resume_url ||
+              'https://docs.google.com/document/d/1cBAR_wVhKjz10pbAlkoQP1ecrKS4_wnWjQUrHflze6w/edit?usp=sharing'
+            }
             onClick={onResumeClick}
             target="_blank"
             rel="noopener noreferrer"
@@ -182,7 +185,10 @@ export const Navbar: React.FC<NavbarProps> = ({ profile, settings, onResumeClick
               ))}
               <div className="mt-3 flex items-center gap-2.5 border-t border-hairline pt-4">
                 <a
-                  href={profile?.resume_url || '/api/portfolio/resume'}
+                  href={
+                    profile?.resume_url ||
+                    'https://docs.google.com/document/d/1cBAR_wVhKjz10pbAlkoQP1ecrKS4_wnWjQUrHflze6w/edit?usp=sharing'
+                  }
                   onClick={() => {
                     setMobileOpen(false);
                     onResumeClick?.();
