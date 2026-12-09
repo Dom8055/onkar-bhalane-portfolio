@@ -37,7 +37,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const animate = animationsEnabled && !prefersReduced;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Use the close-up head-and-shoulders cutout for the default studio portrait; respect custom Admin uploads
+  // Use tightly trimmed head-and-shoulders cutout (803x742) for default portrait; respect Admin CMS uploads
   const isDefaultPortrait =
     !profile.profile_image ||
     profile.profile_image.includes('portrait_corporate_black_suit_gold_tie') ||
@@ -69,7 +69,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         className="mx-auto grid w-full overflow-hidden rounded-[20px] md:min-h-[calc(100svh-20px)] md:grid-cols-[64%_36%] lg:h-[calc(100vh-20px)] lg:min-h-[650px] lg:max-h-[980px] lg:grid-cols-[71%_29%] xl:grid-cols-[74%_26%]"
         style={{
           background:
-            'radial-gradient(ellipse 58% 55% at 44% 46%, rgba(255, 202, 128, 0.36) 0%, rgba(242, 140, 40, 0) 68%), linear-gradient(180deg, #ED8A2B 0%, #F28C28 40%, #E77D24 78%, #B66A2C 100%)',
+            'radial-gradient(ellipse 62% 56% at 46% 44%, rgba(255, 206, 134, 0.38) 0%, rgba(242, 140, 40, 0) 68%), linear-gradient(180deg, #F28C28 0%, #ED8A2B 46%, #E77D24 82%, #D47625 100%)',
         }}
       >
         {/* ================================================================
@@ -152,12 +152,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             )}
           </AnimatePresence>
 
-          {/* OVERSIZED CONDENSED DISPLAY TYPOGRAPHY — "ONKAR" (Spanning Full Left Panel Behind Portrait) */}
+          {/* OVERSIZED CONDENSED DISPLAY TYPOGRAPHY — "ONKAR"
+              Positioned high right under the top avatar, strictly inside the orange panel, behind the portrait */}
           <div
-            className="pointer-events-none relative z-10 mt-3 w-full px-3 select-none md:absolute md:inset-x-0 md:top-[12.5%] md:mt-0 md:px-[2.2%]"
+            className="pointer-events-none relative z-10 mt-2 w-full px-3 select-none md:absolute md:inset-x-0 md:top-[7.5%] md:mt-0 md:px-[2.4%] lg:top-[7%]"
             aria-label={firstName}
           >
-            {/* Subtle developer <h1> tag matching reference */}
             <span
               aria-hidden="true"
               className="mb-1 hidden font-mono text-[10px] tracking-[0.06em] text-white/45 md:block"
@@ -166,9 +166,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </span>
 
             <h1
-              className="block w-full overflow-hidden whitespace-nowrap text-center font-poster uppercase leading-[0.86] tracking-[-0.02em] text-white md:text-left"
+              className="block w-full overflow-hidden whitespace-nowrap text-center uppercase text-white"
               style={{
-                fontSize: 'clamp(6.8rem, 39.2cqw, 28.5rem)',
+                fontFamily: '"Anton", "Impact", "Arial Narrow", sans-serif',
+                fontWeight: 400,
+                fontSize: 'clamp(6.4rem, 37.5cqw, 26.5rem)',
+                lineHeight: 0.84,
+                letterSpacing: '-0.015em',
               }}
             >
               {letters.map((char, idx) => (
@@ -196,33 +200,32 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </span>
           </div>
 
-          {/* DRAMATICALLY ENLARGED CENTERED BUST PORTRAIT — Overlapping "ONKAR" & Extending Beyond Bottom Edge */}
-          <motion.div
-            initial={animate ? { y: 38, opacity: 0 } : false}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.85, delay: 0.25, ease: EASE_EDITORIAL }}
-            className="pointer-events-none relative z-20 mx-auto -mt-14 flex w-[94%] max-w-[400px] items-end justify-center sm:-mt-20 sm:max-w-[460px] md:absolute md:bottom-[-2%] md:left-[52%] md:mt-0 md:h-[82%] md:w-auto md:max-w-none md:-translate-x-1/2 lg:left-[53%] lg:h-[89%] xl:left-[52.5%] xl:h-[91.5%]"
-          >
-            <img
+          {/* DRAMATICALLY ENLARGED, CENTERED BUST PORTRAIT (803x742, head center = 45.0% of image)
+              Outer plain <div> owns translateX(-50%) so Framer Motion on inner <img> NEVER overwrites centering! */}
+          <div className="pointer-events-none relative z-20 mx-auto -mt-12 flex w-[94%] max-w-[400px] items-end justify-center sm:-mt-16 sm:max-w-[460px] md:absolute md:bottom-[-6%] md:left-[52%] md:mt-0 md:w-[112%] md:max-w-[540px] md:-translate-x-1/2 lg:bottom-[-10%] lg:left-[53%] lg:h-[96%] lg:w-auto lg:max-w-none xl:bottom-[-14%] xl:left-[54.5%] xl:h-[104%]">
+            <motion.img
+              initial={animate ? { y: 36, opacity: 0 } : false}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.85, delay: 0.25, ease: EASE_EDITORIAL }}
               src={heroPortrait}
               alt={`${profile.name} — Flutter Developer & Software Engineer`}
-              width={876}
+              width={803}
               height={742}
               fetchPriority="high"
-              className="h-auto w-full object-contain object-bottom contrast-[1.03] saturate-[1.04] drop-shadow-[0_18px_36px_rgba(92,42,8,0.22)] md:h-full md:w-auto md:max-w-none"
+              className="h-auto w-full object-contain object-bottom contrast-[1.03] saturate-[1.04] drop-shadow-[0_18px_36px_rgba(92,42,8,0.18)] lg:h-full lg:w-auto lg:max-w-none"
             />
-          </motion.div>
+          </div>
 
           {/* BOTTOM LEFT: Role Label, White Pill CTA, Secondary Link & Compact Engineering Row */}
           <motion.div
             initial={animate ? { opacity: 0, y: 16 } : false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.44, ease: EASE_EDITORIAL }}
-            className="relative z-30 mt-auto border-t border-white/15 bg-[#C86E22]/55 px-5 py-5 sm:px-7 md:border-t-0 md:bg-transparent md:px-7 md:pb-6 md:pt-0 lg:px-8 lg:pb-7"
+            className="relative z-30 mt-auto border-t border-white/15 bg-[#D47322]/55 px-5 py-5 sm:px-7 md:border-t-0 md:bg-transparent md:px-7 md:pb-6 md:pt-0 lg:px-8 lg:pb-7"
           >
             {/* Role Label with Thin Horizontal Dash */}
             <div className="flex items-center gap-2.5">
-              <span aria-hidden="true" className="h-px w-4 bg-white/80" />
+              <span aria-hidden="true" className="h-px w-4 bg-white/85" />
               <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-white/95 sm:text-[10.5px]">
                 FLUTTER DEVELOPER &amp; SOFTWARE ENGINEER
               </p>
@@ -232,7 +235,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="mt-3 flex flex-wrap items-center gap-4">
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-3 rounded-full bg-white py-1.5 pl-5 pr-1.5 text-[13px] font-semibold text-[#1C140E] shadow-[0_10px_24px_-10px_rgba(92,40,8,0.35)] transition-transform duration-200 hover:-translate-y-0.5 sm:text-[13.5px]"
+                className="group inline-flex items-center gap-3 rounded-full bg-white py-1.5 pl-5 pr-1.5 text-[13px] font-semibold text-[#1C140E] shadow-[0_10px_24px_-10px_rgba(92,40,8,0.32)] transition-transform duration-200 hover:-translate-y-0.5 sm:text-[13.5px]"
               >
                 <span>View my work</span>
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#ED8122] text-white transition-transform duration-300 group-hover:translate-x-0.5">
@@ -242,7 +245,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
               <a
                 href="#contact"
-                className="border-b border-white/65 pb-0.5 text-[13px] font-medium text-white transition-colors hover:border-white"
+                className="border-b border-white/70 pb-0.5 text-[13px] font-medium text-white transition-colors hover:border-white"
               >
                 Get in touch
               </a>
@@ -251,22 +254,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {/* Compact Verified Engineering Proof Row (No invented clients or testimonials) */}
             <div className="mt-4 inline-flex items-center gap-3">
               <div className="flex -space-x-2" aria-hidden="true">
-                <span className="flex h-7 w-7 items-center justify-center rounded-full border-[1.5px] border-white/80 bg-[#1F150E] font-mono text-[9px] font-bold text-white">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full border-[1.5px] border-white/85 bg-[#1F150E] font-mono text-[9px] font-bold text-white">
                   FL
                 </span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full border-[1.5px] border-white/80 bg-[#3B2618] font-mono text-[9px] font-bold text-white">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full border-[1.5px] border-white/85 bg-[#3B2618] font-mono text-[9px] font-bold text-white">
                   iOS
                 </span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full border-[1.5px] border-white/80 bg-[#5C3A22] text-white">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full border-[1.5px] border-white/85 bg-[#5C3A22] text-white">
                   <Smartphone className="h-3.5 w-3.5" />
                 </span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full border-[1.5px] border-white/80 bg-[#1B120B] font-mono text-[9px] font-bold text-white">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full border-[1.5px] border-white/85 bg-[#1B120B] font-mono text-[9px] font-bold text-white">
                   10+
                 </span>
               </div>
               <div className="text-[11px] leading-[1.3] text-white/95">
                 <p className="font-medium">Shipped 10+ production apps</p>
-                <p className="text-[10.5px] text-white/80">
+                <p className="text-[10.5px] text-white/85">
                   Flutter, Dart &amp; Firebase &middot; 4+ yrs exp.
                 </p>
               </div>
@@ -276,13 +279,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         {/* ================================================================
             RIGHT PANEL — FLOATING ROUNDED CREAM SIDEBAR CARD (26% Desktop)
-            Inset inside the orange frame just like the reference screenshot
+            Stays in front (z-30) with its clean rounded boundary
             ================================================================ */}
         <motion.div
           initial={animate ? { opacity: 0, x: 16 } : false}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.65, delay: 0.32, ease: EASE_EDITORIAL }}
-          className="p-2.5 pt-0 md:p-[10px] md:pl-0"
+          className="relative z-30 p-2.5 pt-0 md:p-[10px] md:pl-0"
         >
           <aside
             aria-label="Sidebar navigation and introduction"
@@ -298,7 +301,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <a
                     key={item.href}
                     href={item.href}
-                    className="text-[12px] font-medium text-[#2A2018]/85 transition-colors hover:text-[#D9731A] xl:text-[12.5px]"
+                    className="text-[12px] font-medium text-[#2A2018]/90 transition-colors hover:text-[#D9731A] xl:text-[12.5px]"
                   >
                     {item.label}
                   </a>
@@ -307,7 +310,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
               {/* Editorial Introduction */}
               <div className="md:mt-10 lg:mt-11 xl:mt-12">
-                <p className="font-display text-[clamp(1.28rem,1.72vw,1.68rem)] font-bold leading-[1.18] tracking-[-0.032em] text-[#17120E]">
+                <p className="font-display text-[clamp(1.3rem,1.76vw,1.72rem)] font-bold leading-[1.16] tracking-[-0.032em] text-[#17120E]">
                   Hi, I&apos;m <span className="text-[#D9731A]">Onkar.</span> I build scalable, modern{' '}
                   <span className="text-[#D9731A]">mobile applications</span> for businesses and digital products.
                 </p>
