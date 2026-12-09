@@ -38,7 +38,7 @@ export const ExperienceSection: React.FC<{ experiences: Experience[] }> = ({ exp
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.4, delay: idx * 0.05 }}
+                transition={{ duration: 0.8, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 className="py-7 sm:py-9"
               >
                 <button
@@ -77,7 +77,7 @@ export const ExperienceSection: React.FC<{ experiences: Experience[] }> = ({ exp
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25 }}
+                      transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden"
                     >
                       <div className="mt-6 grid lg:grid-cols-12">

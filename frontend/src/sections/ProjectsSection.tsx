@@ -92,7 +92,7 @@ export const ProjectsSection: React.FC<{ projects: Project[] }> = ({ projects })
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-70px' }}
-                transition={{ duration: 0.55 }}
+                transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
                 className="group grid items-center gap-8 border-b border-hairline pb-16 sm:pb-20 lg:grid-cols-12 lg:gap-14"
               >
                 {/* Project Visual (7 cols) */}

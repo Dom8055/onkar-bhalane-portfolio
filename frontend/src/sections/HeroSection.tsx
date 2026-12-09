@@ -18,12 +18,18 @@ interface HeroSectionProps {
   onResumeClick?: () => void;
 }
 
-const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const;
+const EASE_EDITORIAL = [0.16, 1, 0.3, 1] as const;
 
-const SPRING_CONFIG = {
-  stiffness: 90,
+const MOUSE_SPRING = {
+  stiffness: 42,
+  damping: 22,
+  mass: 1.15,
+};
+
+const SCROLL_SPRING = {
+  stiffness: 52,
   damping: 24,
-  mass: 0.78,
+  mass: 0.95,
 };
 
 const RESUME_FALLBACK =
@@ -62,8 +68,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const scrollPortraitMax = useMotionValue(34);
   const scrollTextMax = useMotionValue(12);
 
-  const smoothX = useSpring(rawPointerX, SPRING_CONFIG);
-  const smoothY = useSpring(rawPointerY, SPRING_CONFIG);
+  const smoothX = useSpring(rawPointerX, MOUSE_SPRING);
+  const smoothY = useSpring(rawPointerY, MOUSE_SPRING);
 
   // Sync device tier & fine-pointer capability into refs/MotionValues (clean cleanup, no re-renders)
   useEffect(() => {
@@ -99,18 +105,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const textMouseX = useTransform(smoothX, [-1, 1], [4, -4]);
   const textMouseY = useTransform(smoothY, [-1, 1], [2.5, -2.5]);
 
-  // Restrained scroll parallax anchored strictly within the hero frame
+  // Restrained scroll parallax smoothed with a soft spring for liquid-silk depth
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
+  const smoothScrollProgress = useSpring(scrollYProgress, SCROLL_SPRING);
 
   const portraitY = useTransform(
-    [portraitMouseY, scrollYProgress, scrollPortraitMax],
+    [portraitMouseY, smoothScrollProgress, scrollPortraitMax],
     ([my, progress, max]: number[]) => my + progress * max,
   );
   const textY = useTransform(
-    [textMouseY, scrollYProgress, scrollTextMax],
+    [textMouseY, smoothScrollProgress, scrollTextMax],
     ([my, progress, max]: number[]) => my + progress * max,
   );
 
@@ -156,11 +163,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       aria-label="Introduction"
       className="w-full bg-[#F5F3EE] p-[10px]"
     >
-      {/* LAYER 1: OUTER ROUNDED ORANGE SHELL (~100vh, 10px outer margin, 20px radius, 0.8s smooth reveal) */}
+      {/* LAYER 1: OUTER ROUNDED ORANGE SHELL (~100vh, 10px outer margin, 20px radius, 1.15s smooth reveal) */}
       <motion.div
         initial={animate ? { opacity: 0 } : false}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, ease: EASE_EDITORIAL }}
+        transition={{ duration: 1.15, ease: EASE_EDITORIAL }}
         className="mx-auto grid w-full overflow-hidden rounded-[20px] md:min-h-[calc(100svh-20px)] md:grid-cols-[64%_36%] lg:h-[calc(100vh-20px)] lg:min-h-[650px] lg:max-h-[980px] lg:grid-cols-[71%_29%] xl:grid-cols-[74%_26%]"
         style={{
           background:
@@ -268,11 +275,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <motion.h1
                 initial={
                   animate
-                    ? { clipPath: 'inset(100% 0% 0% 0%)', y: 18, opacity: 0.2 }
+                    ? { clipPath: 'inset(100% 0% 0% 0%)', y: 22, opacity: 0.15 }
                     : false
                 }
                 animate={{ clipPath: 'inset(0% 0% 0% 0%)', y: 0, opacity: 1 }}
-                transition={{ duration: 0.9, delay: 0.14, ease: EASE_EDITORIAL }}
+                transition={{ duration: 1.35, delay: 0.22, ease: EASE_EDITORIAL }}
                 className="block w-full whitespace-nowrap text-center uppercase text-white md:text-left"
                 style={{
                   fontFamily: '"Anton", "Impact", "Arial Narrow", sans-serif',
@@ -317,9 +324,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               className="flex h-full w-full items-end justify-center will-change-transform lg:w-auto"
             >
               <motion.img
-                initial={animate ? { opacity: 0, y: 32, scale: 0.97 } : false}
+                initial={animate ? { opacity: 0, y: 36, scale: 0.965 } : false}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 1.0, delay: 0.28, ease: EASE_EDITORIAL }}
+                transition={{ duration: 1.55, delay: 0.42, ease: EASE_EDITORIAL }}
                 src={heroPortrait}
                 alt={`${profile.name} — Flutter Developer | Mobile Application Engineer`}
                 width={984}
@@ -332,9 +339,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           {/* BOTTOM LEFT: Role Label, White Pill CTA, Secondary Link & Verified Proof (Reveals Last, Stable) */}
           <motion.div
-            initial={animate ? { opacity: 0, y: 14 } : false}
+            initial={animate ? { opacity: 0, y: 18 } : false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.58, ease: EASE_EDITORIAL }}
+            transition={{ duration: 1.05, delay: 0.85, ease: EASE_EDITORIAL }}
             className="relative z-30 mt-auto border-t border-white/15 bg-[#C87931]/55 px-5 py-5 sm:px-7 md:border-t-0 md:bg-transparent md:px-7 md:pb-6 md:pt-0 lg:px-8 lg:pb-7"
           >
             <div className="flex items-center gap-2.5">
@@ -347,17 +354,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="mt-3 flex flex-wrap items-center gap-4">
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-3 rounded-full bg-white py-1.5 pl-5 pr-1.5 text-[13px] font-semibold text-[#1C140E] shadow-[0_10px_24px_-10px_rgba(92,40,8,0.32)] transition-transform duration-200 hover:-translate-y-0.5 sm:text-[13.5px]"
+                className="group inline-flex items-center gap-3 rounded-full bg-white py-1.5 pl-5 pr-1.5 text-[13px] font-semibold text-[#1C140E] shadow-[0_10px_24px_-10px_rgba(92,40,8,0.32)] transition-transform duration-500 ease-out hover:-translate-y-0.5 sm:text-[13.5px]"
               >
                 <span>View my work</span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E98327] text-white transition-transform duration-300 group-hover:translate-x-0.5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E98327] text-white transition-transform duration-500 ease-out group-hover:translate-x-0.5">
                   <ArrowRight className="h-4 w-4" />
                 </span>
               </a>
 
               <a
                 href="#contact"
-                className="border-b border-white/70 pb-0.5 text-[13px] font-medium text-white transition-colors hover:border-white"
+                className="border-b border-white/70 pb-0.5 text-[13px] font-medium text-white transition-colors duration-500 ease-out hover:border-white"
               >
                 Get in touch
               </a>
@@ -389,12 +396,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
 
         {/* ================================================================
-            RIGHT PANEL — STABLE FLOATING CREAM SIDEBAR (#FFF9F3, 0.7s reveal)
+            RIGHT PANEL — STABLE FLOATING CREAM SIDEBAR (#FFF9F3, 1.15s reveal)
             ================================================================ */}
         <motion.div
-          initial={animate ? { opacity: 0, x: 18 } : false}
+          initial={animate ? { opacity: 0, x: 22 } : false}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, delay: 0.44, ease: EASE_EDITORIAL }}
+          transition={{ duration: 1.15, delay: 0.65, ease: EASE_EDITORIAL }}
           className="relative z-30 p-2.5 pt-0 md:p-[10px] md:pl-0"
         >
           <aside
@@ -410,7 +417,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <a
                     key={item.href}
                     href={item.href}
-                    className="text-[12px] font-medium text-[#2A2018]/90 transition-colors hover:text-[#D9731A] xl:text-[12.5px]"
+                    className="text-[12px] font-medium text-[#2A2018]/90 transition-colors duration-500 ease-out hover:text-[#D9731A] xl:text-[12.5px]"
                   >
                     {item.label}
                   </a>
@@ -457,10 +464,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   onClick={onResumeClick}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group mt-3.5 flex w-full items-center justify-between rounded-full bg-[#1C120B] py-1.5 pl-4 pr-1.5 text-[12px] font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5"
+                  className="group mt-3.5 flex w-full items-center justify-between rounded-full bg-[#1C120B] py-1.5 pl-4 pr-1.5 text-[12px] font-semibold text-white transition-transform duration-500 ease-out hover:-translate-y-0.5"
                 >
                   <span>Download CV</span>
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#E98327] text-white transition-transform duration-300 group-hover:translate-x-0.5">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#E98327] text-white transition-transform duration-500 ease-out group-hover:translate-x-0.5">
                     <ArrowRight className="h-3.5 w-3.5" />
                   </span>
                 </a>

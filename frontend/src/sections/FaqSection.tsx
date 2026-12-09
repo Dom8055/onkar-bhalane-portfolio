@@ -65,7 +65,7 @@ export const FaqSection: React.FC = () => {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.24 }}
+                        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                         className="overflow-hidden"
                       >
                         <p className="pt-4 pr-8 text-sm leading-[1.8] text-slateMuted sm:text-[15px]">{item.a}</p>

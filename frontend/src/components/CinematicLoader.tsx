@@ -31,7 +31,7 @@ export const CinematicLoader: React.FC<CinematicLoaderProps> = ({ onComplete }) 
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="fixed inset-0 z-[100] flex items-center justify-center bg-obsidian px-6"
           aria-label="Loading portfolio"
         >

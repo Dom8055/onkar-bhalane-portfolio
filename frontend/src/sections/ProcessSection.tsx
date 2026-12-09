@@ -42,7 +42,7 @@ export const ProcessSection: React.FC = () => {
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.4, delay: idx * 0.07 }}
+              transition={{ duration: 0.8, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
               className={`py-8 sm:px-6 ${
                 idx % 2 === 0 ? 'sm:pl-0 lg:pl-6' : 'sm:border-l sm:border-hairline'
               } ${idx === 0 ? 'lg:pl-0' : 'lg:border-l lg:border-hairline'} ${

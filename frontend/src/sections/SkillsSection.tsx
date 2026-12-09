@@ -67,7 +67,7 @@ export const SkillsSection: React.FC<{ skills: Skill[] }> = ({ skills }) => {
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.35, delay: (idx % 4) * 0.04 }}
+              transition={{ duration: 0.75, delay: (idx % 4) * 0.07, ease: [0.16, 1, 0.3, 1] }}
               className="grid gap-4 py-7 lg:grid-cols-12 lg:items-baseline"
             >
               <div className="flex items-baseline gap-3 lg:col-span-4">

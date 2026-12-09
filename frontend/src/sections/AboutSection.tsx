@@ -39,7 +39,7 @@ export const AboutSection: React.FC<{ profile: Profile; onResumeClick?: () => vo
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-70px' }}
-            transition={{ duration: 0.55 }}
+            transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5"
           >
             {portraits.length > 0 && (
@@ -83,7 +83,7 @@ export const AboutSection: React.FC<{ profile: Profile; onResumeClick?: () => vo
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-70px' }}
-            transition={{ duration: 0.55, delay: 0.1 }}
+            transition={{ duration: 0.95, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
             <p className="font-display text-xl font-semibold leading-snug text-ivory sm:text-2xl">

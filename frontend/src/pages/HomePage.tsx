@@ -31,7 +31,12 @@ export const HomePage: React.FC = () => {
     const isMobile = window.matchMedia('(max-width: 767px)').matches;
     if (reduced || isMobile || data?.settings?.animations_enabled === false) return;
 
-    const lenis = new Lenis({ duration: 1.0, smoothWheel: true });
+    const lenis = new Lenis({
+      duration: 1.55,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      wheelMultiplier: 0.88,
+      smoothWheel: true,
+    });
     lenis.on('scroll', ScrollTrigger.update);
     const raf = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(raf);

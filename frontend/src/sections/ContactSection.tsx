@@ -52,9 +52,10 @@ export const ContactSection: React.FC<{ profile: Profile }> = ({ profile }) => {
         <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Direct Channels */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5"
           >
             <p className="text-base leading-[1.75] text-slateMuted">
@@ -123,10 +124,10 @@ export const ContactSection: React.FC<{ profile: Profile }> = ({ profile }) => {
 
           {/* Right Contact Form (Preserves existing FastAPI + MongoDB integration) */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.08 }}
+            transition={{ duration: 0.9, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
             <form onSubmit={handleSubmit} className="border border-hairline bg-obsidian p-6 sm:p-10">

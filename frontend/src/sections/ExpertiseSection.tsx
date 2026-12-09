@@ -58,7 +58,7 @@ export const ExpertiseSection: React.FC = () => {
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.4, delay: idx * 0.05 }}
+              transition={{ duration: 0.8, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
               className="group grid items-baseline gap-4 py-8 transition-colors hover:bg-obsidian/60 sm:px-4 lg:grid-cols-12"
             >
               <div className="lg:col-span-1">
