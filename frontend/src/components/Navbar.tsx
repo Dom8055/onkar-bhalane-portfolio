@@ -13,12 +13,13 @@ interface NavbarProps {
 const NAV_ITEMS = [
   { label: 'Work', href: '#projects' },
   { label: 'About', href: '#about' },
-  { label: 'Expertise', href: '#expertise' },
+  { label: 'Services', href: '#expertise' },
   { label: 'Experience', href: '#experience' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ profile }) => {
   const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
   const location = useLocation();
@@ -27,6 +28,9 @@ export const Navbar: React.FC<NavbarProps> = ({ profile }) => {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 24);
+      const heroEl = document.getElementById('hero');
+      const threshold = heroEl ? Math.max(heroEl.offsetHeight - 120, 420) : 520;
+      setPastHero(window.scrollY > threshold);
       if (!isHome) return;
       const ids = ['projects', 'expertise', 'about', 'experience', 'contact'];
       let current = '';
@@ -38,6 +42,7 @@ export const Navbar: React.FC<NavbarProps> = ({ profile }) => {
       }
       setActiveSection(current);
     };
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, [isHome]);
@@ -52,12 +57,18 @@ export const Navbar: React.FC<NavbarProps> = ({ profile }) => {
 
   const isAvailable = profile?.is_available ?? true;
 
+  const showNavbar = !isHome || pastHero;
+
   return (
     <header
       className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
+        showNavbar
+          ? 'translate-y-0 opacity-100'
+          : 'pointer-events-none -translate-y-full opacity-0'
+      } ${
         scrolled
           ? 'border-b border-hairline bg-obsidian/92 py-3.5 backdrop-blur-md'
-          : 'border-b border-transparent bg-obsidian/60 py-5 backdrop-blur-sm'
+          : 'border-b border-transparent bg-obsidian/80 py-5 backdrop-blur-sm'
       }`}
     >
       <div className="editorial-container flex items-center justify-between gap-4">
