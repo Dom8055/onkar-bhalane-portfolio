@@ -153,9 +153,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </AnimatePresence>
 
           {/* OVERSIZED CONDENSED DISPLAY TYPOGRAPHY — "ONKAR"
-              Positioned high right under the top avatar, strictly inside the orange panel, behind the portrait */}
+              Extends cleanly from the left edge across ~92% of the orange panel, behind the portrait */}
           <div
-            className="pointer-events-none relative z-10 mt-2 w-full px-3 select-none md:absolute md:inset-x-0 md:top-[7.5%] md:mt-0 md:px-[2.4%] lg:top-[7%]"
+            className="pointer-events-none relative z-10 mt-2 w-full px-3 select-none md:absolute md:inset-x-0 md:top-[7.5%] md:mt-0 md:px-[2.2%] lg:top-[7%]"
             aria-label={firstName}
           >
             <span
@@ -166,11 +166,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </span>
 
             <h1
-              className="block w-full overflow-hidden whitespace-nowrap text-center uppercase text-white"
+              className="block w-full overflow-hidden whitespace-nowrap text-center uppercase text-white md:text-left"
               style={{
                 fontFamily: '"Anton", "Impact", "Arial Narrow", sans-serif',
                 fontWeight: 400,
-                fontSize: 'clamp(6.4rem, 37.5cqw, 26.5rem)',
+                fontSize: 'clamp(6.4rem, 43.5cqw, 34rem)',
                 lineHeight: 0.84,
                 letterSpacing: '-0.015em',
               }}
@@ -200,9 +200,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </span>
           </div>
 
-          {/* DRAMATICALLY ENLARGED, CENTERED BUST PORTRAIT (803x742, head center = 45.0% of image)
-              Outer plain <div> owns translateX(-50%) so Framer Motion on inner <img> NEVER overwrites centering! */}
-          <div className="pointer-events-none relative z-20 mx-auto -mt-12 flex w-[94%] max-w-[400px] items-end justify-center sm:-mt-16 sm:max-w-[460px] md:absolute md:bottom-[-6%] md:left-[52%] md:mt-0 md:w-[112%] md:max-w-[540px] md:-translate-x-1/2 lg:bottom-[-10%] lg:left-[53%] lg:h-[96%] lg:w-auto lg:max-w-none xl:bottom-[-14%] xl:left-[54.5%] xl:h-[104%]">
+          {/* DRAMATICALLY ENLARGED BUST PORTRAIT (803x742, head center = 45.0% of image)
+              Positioned ~115px right & ~30px higher at 1536px so head sits centre-right and bottom-left CTAs stay completely clear */}
+          <div className="pointer-events-none relative z-20 mx-auto -mt-12 flex w-[94%] max-w-[400px] items-end justify-center sm:-mt-16 sm:max-w-[460px] md:absolute md:bottom-[-3%] md:left-[58%] md:mt-0 md:w-[112%] md:max-w-[540px] md:-translate-x-1/2 lg:bottom-[-6.5%] lg:left-[61%] lg:h-[96%] lg:w-auto lg:max-w-none xl:bottom-[-10%] xl:left-[64.5%] xl:h-[104%]">
             <motion.img
               initial={animate ? { y: 36, opacity: 0 } : false}
               animate={{ y: 0, opacity: 1 }}
@@ -289,7 +289,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         >
           <aside
             aria-label="Sidebar navigation and introduction"
-            className="flex h-full flex-col justify-between rounded-[16px] bg-[#FFFDF9] p-6 text-[#1A1410] md:p-5 lg:p-6 xl:p-7"
+            className="flex h-full flex-col justify-between rounded-[16px] bg-[#FFFDF9] p-6 text-[#1A1410] selection:bg-[#F28C28]/20 selection:text-[#17120E] md:p-5 lg:p-6 xl:p-7"
           >
             {/* TOP: Right-Aligned Navigation + Bold Editorial Introduction */}
             <div>
@@ -316,16 +316,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </p>
 
                 {/* Three Small Uppercase Monospace Capability Statements with Thin Orange Dashes */}
-                <ul className="mt-5 space-y-2">
+                <ul className="mt-5 space-y-2 select-none">
                   {CAPABILITIES.map((line) => (
                     <li
                       key={line}
-                      className="flex items-start gap-2 font-mono text-[9.5px] leading-[1.4] tracking-[0.1em] text-[#7D6E62] xl:text-[10px]"
+                      className="flex items-start gap-2 bg-transparent font-mono text-[9.5px] leading-[1.4] tracking-[0.1em] text-[#7D6E62] xl:text-[10px]"
                     >
                       <span aria-hidden="true" className="text-[#E67E22]">
                         &mdash;
                       </span>
-                      <span>{line}</span>
+                      <span className="bg-transparent">{line}</span>
                     </li>
                   ))}
                 </ul>
