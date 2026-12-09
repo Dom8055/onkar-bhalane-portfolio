@@ -21,9 +21,9 @@ interface HeroSectionProps {
 const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const;
 
 const SPRING_CONFIG = {
-  stiffness: 95,
+  stiffness: 90,
   damping: 24,
-  mass: 0.75,
+  mass: 0.78,
 };
 
 const RESUME_FALLBACK =
@@ -56,23 +56,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const sectionRef = useRef<HTMLElement>(null);
   const intensityRef = useRef(1);
 
-  // Raw normalized cursor coordinates (-1..1), pre-scaled by device intensity — zero React re-renders
+  // Normalized cursor coordinates (-1..1) pre-scaled by device tier — zero React re-renders
   const rawPointerX = useMotionValue(0);
   const rawPointerY = useMotionValue(0);
-  const scrollPortraitMax = useMotionValue(36);
-  const scrollTextMax = useMotionValue(14);
+  const scrollPortraitMax = useMotionValue(34);
+  const scrollTextMax = useMotionValue(12);
 
   const smoothX = useSpring(rawPointerX, SPRING_CONFIG);
   const smoothY = useSpring(rawPointerY, SPRING_CONFIG);
 
-  // Sync device tier & fine-pointer capability into MotionValues/refs (works cleanly on mount & resize)
+  // Sync device tier & fine-pointer capability into refs/MotionValues (clean cleanup, no re-renders)
   useEffect(() => {
     const updateTier = () => {
       const finePointer = window.matchMedia('(pointer: fine)').matches;
       const w = window.innerWidth;
       const nextTier: ViewportTier = !finePointer || w < 768 ? 'mobile' : w < 1024 ? 'tablet' : 'desktop';
 
-      const nextMouseIntensity = !animate || nextTier === 'mobile' ? 0 : nextTier === 'desktop' ? 1 : 0.45;
+      const nextMouseIntensity = !animate || nextTier === 'mobile' ? 0 : nextTier === 'desktop' ? 1 : 0.42;
       intensityRef.current = nextMouseIntensity;
 
       if (nextMouseIntensity === 0) {
@@ -80,8 +80,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         rawPointerY.set(0);
       }
 
-      scrollPortraitMax.set(!animate ? 0 : nextTier === 'desktop' ? 36 : nextTier === 'tablet' ? 24 : 14);
-      scrollTextMax.set(!animate ? 0 : nextTier === 'desktop' ? 14 : nextTier === 'tablet' ? 8 : 0);
+      scrollPortraitMax.set(!animate ? 0 : nextTier === 'desktop' ? 34 : nextTier === 'tablet' ? 22 : 12);
+      scrollTextMax.set(!animate ? 0 : nextTier === 'desktop' ? 12 : nextTier === 'tablet' ? 6 : 0);
     };
 
     updateTier();
@@ -89,17 +89,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     return () => window.removeEventListener('resize', updateTier);
   }, [animate, rawPointerX, rawPointerY, scrollPortraitMax, scrollTextMax]);
 
-  // LAYER 3: Portrait mouse parallax (±18px X opposite, ±12px Y opposite, ultra-subtle 3D tilt)
-  const portraitMouseX = useTransform(smoothX, [-1, 1], [18, -18]);
-  const portraitMouseY = useTransform(smoothY, [-1, 1], [12, -12]);
-  const portraitRotateY = useTransform(smoothX, [-1, 1], [-2.2, 2.2]);
-  const portraitRotateX = useTransform(smoothY, [-1, 1], [1.5, -1.5]);
+  // LAYER 3 — Illustrated Portrait parallax (±16px X opposite, ±10px Y opposite, restrained 3D depth)
+  const portraitMouseX = useTransform(smoothX, [-1, 1], [16, -16]);
+  const portraitMouseY = useTransform(smoothY, [-1, 1], [10, -10]);
+  const portraitRotateY = useTransform(smoothX, [-1, 1], [-1.8, 1.8]);
+  const portraitRotateX = useTransform(smoothY, [-1, 1], [1.2, -1.2]);
 
-  // LAYER 2: ONKAR typography parallax (~25% of portrait movement for clear depth separation)
-  const textMouseX = useTransform(smoothX, [-1, 1], [4.5, -4.5]);
-  const textMouseY = useTransform(smoothY, [-1, 1], [3, -3]);
+  // LAYER 2 — Oversized ONKAR typography parallax (~25% of portrait motion for subtle depth separation)
+  const textMouseX = useTransform(smoothX, [-1, 1], [4, -4]);
+  const textMouseY = useTransform(smoothY, [-1, 1], [2.5, -2.5]);
 
-  // SCROLL PARALLAX: Restrained vertical depth lag (stays cleanly inside hero bounds)
+  // Restrained scroll parallax anchored strictly within the hero frame
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
@@ -133,21 +133,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     rawPointerY.set(0);
   }, [rawPointerX, rawPointerY]);
 
-  // Use tightly trimmed hero bust asset by default; respect custom Admin CMS portrait uploads
+  // Use the approved custom illustrated Onkar portrait (984x954 transparent WebP); respect custom Admin uploads
   const isDefaultPortrait =
     !profile.profile_image ||
     profile.profile_image.includes('portrait_corporate_black_suit_gold_tie') ||
-    profile.profile_image.includes('portrait_hero_cutout');
+    profile.profile_image.includes('portrait_hero_cutout') ||
+    profile.profile_image.includes('portrait_hero_bust');
   const heroPortrait = isDefaultPortrait
-    ? '/assets/portraits/portrait_hero_bust.webp'
+    ? '/assets/portraits/portrait_onkar_illustrated.webp'
     : profile.profile_image;
 
-  const avatarPortrait =
-    profile.secondary_portrait ||
-    '/assets/portraits/portrait_editorial_seated_black_suit.webp';
+  const avatarPortrait = '/assets/portraits/portrait_onkar_illustrated.webp';
 
   const firstName = ((profile.name || 'Onkar Bhalane').trim().split(' ')[0] || 'ONKAR').toUpperCase();
-  const letters = firstName.split('');
   const resumeHref = profile.resume_url || RESUME_FALLBACK;
   const isAvailable = profile.is_available ?? true;
 
@@ -158,12 +156,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       aria-label="Introduction"
       className="w-full bg-[#F5F3EE] p-[10px]"
     >
-      {/* OUTER ROUNDED ORANGE SHELL (~100vh, 10px outer margin, 20px radius)
-          LAYER 1: Warm orange background (stationary, 500ms entrance fade) */}
+      {/* LAYER 1: OUTER ROUNDED ORANGE SHELL (~100vh, 10px outer margin, 20px radius, 0.8s smooth reveal) */}
       <motion.div
         initial={animate ? { opacity: 0 } : false}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, ease: EASE_EDITORIAL }}
+        transition={{ duration: 0.8, ease: EASE_EDITORIAL }}
         className="mx-auto grid w-full overflow-hidden rounded-[20px] md:min-h-[calc(100svh-20px)] md:grid-cols-[64%_36%] lg:h-[calc(100vh-20px)] lg:min-h-[650px] lg:max-h-[980px] lg:grid-cols-[71%_29%] xl:grid-cols-[74%_26%]"
         style={{
           background:
@@ -171,7 +168,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         }}
       >
         {/* ================================================================
-            LEFT HERO PANEL — INTERACTIVE MULTI-LAYER PARALLAX STAGE (74%)
+            LEFT HERO PANEL — INTERACTIVE MULTI-LAYER STAGE (74% Desktop)
             ================================================================ */}
         <div
           onPointerMove={handlePointerMove}
@@ -179,7 +176,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           className="relative flex flex-col justify-between overflow-hidden md:min-h-full"
           style={{ containerType: 'inline-size' }}
         >
-          {/* TOP LEFT: Compact Brand Identity + Mobile Menu Trigger (Stationary) */}
+          {/* TOP LEFT: Compact Brand Identity + Mobile Menu Trigger */}
           <div className="relative z-30 flex items-center justify-between px-5 pt-5 sm:px-7 sm:pt-6 lg:px-7 lg:pt-6">
             <Link
               to="/"
@@ -190,7 +187,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 alt={profile.name}
                 width={34}
                 height={34}
-                className="h-[34px] w-[34px] rounded-full object-cover object-top ring-2 ring-white/85"
+                className="h-[34px] w-[34px] rounded-full bg-[#E98327] object-cover object-top ring-2 ring-white/85"
               />
               <span className="font-display text-[15px] font-bold tracking-[-0.02em] text-white">
                 Onkar
@@ -252,7 +249,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             )}
           </AnimatePresence>
 
-          {/* LAYER 2 — OVERSIZED "ONKAR" TYPOGRAPHY (Subtle Depth Parallax Behind Portrait) */}
+          {/* LAYER 2 — OVERSIZED "ONKAR" TYPOGRAPHY (0.9s clip-path mask entrance + subtle depth parallax) */}
           <div
             className="pointer-events-none relative z-10 mt-2 w-full px-3 select-none md:absolute md:inset-x-0 md:top-[7.5%] md:mt-0 md:px-[2.2%] lg:top-[7%]"
             aria-label={firstName}
@@ -268,8 +265,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 &lt;h1&gt;
               </span>
 
-              <h1
-                className="block w-full overflow-hidden whitespace-nowrap text-center uppercase text-white md:text-left"
+              <motion.h1
+                initial={
+                  animate
+                    ? { clipPath: 'inset(100% 0% 0% 0%)', y: 18, opacity: 0.2 }
+                    : false
+                }
+                animate={{ clipPath: 'inset(0% 0% 0% 0%)', y: 0, opacity: 1 }}
+                transition={{ duration: 0.9, delay: 0.14, ease: EASE_EDITORIAL }}
+                className="block w-full whitespace-nowrap text-center uppercase text-white md:text-left"
                 style={{
                   fontFamily: '"Anton", "Impact", "Arial Narrow", sans-serif',
                   fontWeight: 400,
@@ -278,22 +282,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   letterSpacing: '-0.015em',
                 }}
               >
-                {letters.map((char, idx) => (
-                  <motion.span
-                    key={`${char}-${idx}`}
-                    initial={animate ? { y: '106%', opacity: 0 } : false}
-                    animate={{ y: '0%', opacity: 1 }}
-                    transition={{
-                      duration: 0.8,
-                      delay: 0.14 + idx * 0.055,
-                      ease: EASE_EDITORIAL,
-                    }}
-                    className="inline-block"
-                  >
-                    {char}
-                  </motion.span>
-                ))}
-              </h1>
+                {firstName}
+              </motion.h1>
 
               <span
                 aria-hidden="true"
@@ -304,12 +294,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </motion.div>
           </div>
 
-          {/* LAYER 3 — HERO PORTRAIT (Primary Cinematic Parallax + Subtle 3D Depth)
-              Outer static <div> owns positioning + translateX(-50%) & perspective;
-              Middle <motion.div> owns continuous mouse/scroll/3D transforms;
-              Inner <motion.img> owns Phase 5 entrance (opacity + y rise + scale 0.96 -> 1) */}
+          {/* LAYER 3 — APPROVED ILLUSTRATED ONKAR PORTRAIT (984x954 transparent WebP, head center = 52.2%)
+              Outer static <div> owns left + -translate-x-1/2 & perspective (immune to motion transform overwrite);
+              Middle <motion.div> owns mouse/scroll/3D depth parallax;
+              Inner <motion.img> owns 1.0s entrance with zero artificial filters or shadows */}
           <div
-            className="pointer-events-none relative z-20 mx-auto -mt-12 flex w-[94%] max-w-[400px] items-end justify-center sm:-mt-16 sm:max-w-[460px] md:absolute md:bottom-[-3%] md:left-[58%] md:mt-0 md:w-[112%] md:max-w-[540px] md:-translate-x-1/2 lg:bottom-[-6.5%] lg:left-[61%] lg:h-[96%] lg:w-auto lg:max-w-none xl:bottom-[-10%] xl:left-[64.5%] xl:h-[104%]"
+            className="pointer-events-none relative z-20 mx-auto -mt-10 flex w-[92%] max-w-[380px] items-end justify-center sm:-mt-14 sm:max-w-[440px] md:absolute md:bottom-[-3%] md:left-[54%] md:mt-0 md:w-[104%] md:max-w-[500px] md:-translate-x-1/2 lg:bottom-[-4%] lg:left-[56%] lg:h-[90%] lg:w-auto lg:max-w-none xl:bottom-[-5%] xl:left-[57.5%] xl:h-[96%]"
             style={{ perspective: '1100px' }}
           >
             <motion.div
@@ -327,30 +317,30 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               className="flex h-full w-full items-end justify-center will-change-transform lg:w-auto"
             >
               <motion.img
-                initial={animate ? { opacity: 0, y: 28, scale: 0.96 } : false}
+                initial={animate ? { opacity: 0, y: 32, scale: 0.97 } : false}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 1.1, delay: 0.24, ease: EASE_EDITORIAL }}
+                transition={{ duration: 1.0, delay: 0.28, ease: EASE_EDITORIAL }}
                 src={heroPortrait}
-                alt={`${profile.name} — Flutter Developer & Software Engineer`}
-                width={803}
-                height={742}
+                alt={`${profile.name} — Flutter Developer | Mobile Application Engineer`}
+                width={984}
+                height={954}
                 fetchPriority="high"
-                className="h-auto w-full object-contain object-bottom drop-shadow-[0_18px_34px_rgba(92,42,8,0.16)] lg:h-full lg:w-auto lg:max-w-none"
+                className="h-auto w-full object-contain object-bottom lg:h-full lg:w-auto lg:max-w-none"
               />
             </motion.div>
           </div>
 
-          {/* BOTTOM LEFT: Role Label, White Pill CTA, Secondary Link & Engineering Row (Reveals Last, Stable) */}
+          {/* BOTTOM LEFT: Role Label, White Pill CTA, Secondary Link & Verified Proof (Reveals Last, Stable) */}
           <motion.div
-            initial={animate ? { opacity: 0, y: 16 } : false}
+            initial={animate ? { opacity: 0, y: 14 } : false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.56, ease: EASE_EDITORIAL }}
+            transition={{ duration: 0.65, delay: 0.58, ease: EASE_EDITORIAL }}
             className="relative z-30 mt-auto border-t border-white/15 bg-[#C87931]/55 px-5 py-5 sm:px-7 md:border-t-0 md:bg-transparent md:px-7 md:pb-6 md:pt-0 lg:px-8 lg:pb-7"
           >
             <div className="flex items-center gap-2.5">
               <span aria-hidden="true" className="h-px w-4 bg-white/85" />
               <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-white/95 sm:text-[10.5px]">
-                FLUTTER DEVELOPER &amp; SOFTWARE ENGINEER
+                FLUTTER DEVELOPER | MOBILE APPLICATION ENGINEER
               </p>
             </div>
 
@@ -399,12 +389,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
 
         {/* ================================================================
-            RIGHT PANEL — STABLE FLOATING CREAM SIDEBAR (#FFF9F3, 26%)
+            RIGHT PANEL — STABLE FLOATING CREAM SIDEBAR (#FFF9F3, 0.7s reveal)
             ================================================================ */}
         <motion.div
-          initial={animate ? { opacity: 0, x: 16 } : false}
+          initial={animate ? { opacity: 0, x: 18 } : false}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.38, ease: EASE_EDITORIAL }}
+          transition={{ duration: 0.7, delay: 0.44, ease: EASE_EDITORIAL }}
           className="relative z-30 p-2.5 pt-0 md:p-[10px] md:pl-0"
         >
           <aside
@@ -459,7 +449,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   {profile.name || 'Onkar Bhalane'}
                 </p>
                 <p className="mt-0.5 text-[11.5px] text-[#7A6C61]">
-                  Flutter Developer &amp; Software Engineer
+                  Flutter Developer | Mobile Application Engineer
                 </p>
 
                 <a
