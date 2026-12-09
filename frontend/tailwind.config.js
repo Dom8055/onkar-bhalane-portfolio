@@ -27,6 +27,7 @@ export default {
         },
       },
       fontFamily: {
+        poster: ['"Anton"', '"Impact"', '"Manrope"', 'sans-serif'],
         display: ['"Manrope"', '"Inter"', 'system-ui', 'sans-serif'],
         heading: ['"Manrope"', '"DM Sans"', 'system-ui', 'sans-serif'],
         sans: ['"Inter"', '"DM Sans"', 'system-ui', 'sans-serif'],
