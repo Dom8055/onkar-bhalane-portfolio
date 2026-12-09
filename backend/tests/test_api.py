@@ -45,7 +45,7 @@ async def test_health_and_public_portfolio(client: AsyncClient):
     assert full.status_code == 200
     data = full.json()
     assert data["profile"]["name"] == "Onkar Bhalane"
-    assert len(data["projects"]) == 11
+    assert len(data["projects"]) == 12
     assert len(data["experiences"]) == 4
     assert len(data["education"]) == 3
     assert len(data["achievements"]) == 5
@@ -57,6 +57,10 @@ async def test_project_detail_and_contact_submission(client: AsyncClient):
     proj = await client.get("/api/portfolio/projects/purti-super-bazar")
     assert proj.status_code == 200
     assert "purtibazar" in proj.json()["google_play_url"]
+
+    sacred = await client.get("/api/portfolio/projects/sacred-vista")
+    assert sacred.status_code == 200
+    assert sacred.json()["title"] == "Sacred Vista"
 
     contact = await client.post(
         "/api/portfolio/contact",
@@ -91,7 +95,7 @@ async def test_admin_auth_and_crud_lifecycle(client: AsyncClient):
     # Dashboard
     dash = await client.get("/api/admin/dashboard", headers=headers)
     assert dash.status_code == 200
-    assert dash.json()["metrics"]["total_projects"] == 11
+    assert dash.json()["metrics"]["total_projects"] == 12
     assert dash.json()["metrics"]["total_inquiries"] >= 1
 
     # Create, update, delete a draft project

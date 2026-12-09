@@ -1,11 +1,7 @@
-import React, { Suspense, lazy, useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, Download, Mail, MapPin, Sparkles } from 'lucide-react';
-import { LiquidGlassBadge, LiquidGlassButton, LiquidGlassCard, LiquidGlassPanel } from '../components/liquid-glass';
-import { useTheme } from '../hooks/useTheme';
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import type { Profile } from '../types/portfolio';
-
-const HeroCanvas3D = lazy(() => import('../components/HeroCanvas3D').then((m) => ({ default: m.HeroCanvas3D })));
 
 interface HeroSectionProps {
   profile: Profile;
@@ -13,290 +9,150 @@ interface HeroSectionProps {
   onResumeClick?: () => void;
 }
 
-const FLOATING_STACK = ['Flutter', 'Dart', 'GetX', 'Firebase', 'REST APIs', 'Razorpay', 'Agora SDK'];
+const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const;
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ profile, animationsEnabled = true, onResumeClick }) => {
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
-  const [mousePos, setMousePos] = useState({ x: 52, y: 38 });
+export const HeroSection: React.FC<HeroSectionProps> = ({ profile, animationsEnabled = true }) => {
+  const heroPortrait =
+    profile.profile_image || '/assets/portraits/portrait_corporate_black_suit_gold_tie.webp';
 
-  const heroPortrait = profile.profile_image || '/assets/portraits/portrait_corporate_black_suit_gold_tie.webp';
-  const nameParts = profile.name.trim().split(' ');
-  const firstName = nameParts[0] || 'Onkar';
-  const lastName = nameParts.slice(1).join(' ') || 'Bhalane';
+  const nameParts = (profile.name || 'Onkar Bhalane').trim().split(' ');
+  const firstName = nameParts[0] || 'ONKAR';
+  const lastName = nameParts.slice(1).join(' ') || 'BHALANE';
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setMousePos({
-      x: ((e.clientX - rect.left) / rect.width) * 100,
-      y: ((e.clientY - rect.top) / rect.height) * 100,
-    });
-  };
+  const motionProps = animationsEnabled
+    ? {
+        initial: { opacity: 0, y: 24 },
+        animate: { opacity: 1, y: 0 },
+      }
+    : { initial: false, animate: { opacity: 1, y: 0 } };
 
   return (
-    <section
-      id="hero"
-      onMouseMove={handleMouseMove}
-      className="relative flex min-h-screen flex-col justify-between overflow-hidden border-b border-hairline bg-obsidian pb-12 pt-28 sm:pt-36"
-    >
-      {/* Multi-Layered Atmospheric Liquid Environment */}
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        {/* Drifting Ambient Gradient Orbs (Electric Blue + Gold) */}
-        <div
-          className="animate-liquid-drift absolute -left-24 top-12 h-[520px] w-[520px] rounded-full blur-[130px]"
-          style={{
-            background: isDark
-              ? 'radial-gradient(circle, rgba(71,123,255,0.22) 0%, transparent 70%)'
-              : 'radial-gradient(circle, rgba(71,123,255,0.12) 0%, transparent 70%)',
-          }}
-        />
-        <div
-          className="animate-liquid-drift absolute -right-20 bottom-10 h-[480px] w-[480px] rounded-full blur-[130px]"
-          style={{
-            animationDelay: '-8s',
-            background: isDark
-              ? 'radial-gradient(circle, rgba(182,139,80,0.22) 0%, transparent 70%)'
-              : 'radial-gradient(circle, rgba(167,123,67,0.16) 0%, transparent 70%)',
-          }}
-        />
+    <section id="hero" className="border-b border-hairline bg-obsidian pb-16 pt-28 sm:pb-24 sm:pt-32 lg:pt-36">
+      <div className="editorial-container">
+        {/* Editorial Top Metadata Rule */}
+        <motion.div
+          {...motionProps}
+          transition={{ duration: 0.5, ease: EASE_EDITORIAL }}
+          className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-4"
+        >
+          <span className="editorial-label">PORTFOLIO / 2026</span>
+          <span className="editorial-label">NAGPUR, INDIA</span>
+        </motion.div>
 
-        {/* Uploaded Abstract Geometric Blue Polygon & Particle Network Layers */}
-        <img
-          src="/assets/backgrounds/hero_geometric_blue.jpg"
-          alt=""
-          aria-hidden="true"
-          className={`h-full w-full object-cover object-center transition-opacity duration-500 ${
-            isDark ? 'opacity-[0.24]' : 'opacity-[0.05] invert'
-          }`}
-        />
-        <img
-          src="/assets/backgrounds/particle_network.jpg"
-          alt=""
-          aria-hidden="true"
-          className={`absolute inset-0 h-full w-full object-cover mix-blend-screen transition-opacity duration-500 ${
-            isDark ? 'opacity-[0.16]' : 'opacity-0'
-          }`}
-        />
-
-        {/* Cursor-Responsive Specular Lighting */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background: isDark
-              ? `radial-gradient(640px circle at ${mousePos.x}% ${mousePos.y}%, rgba(71, 123, 255, 0.14), rgba(216, 183, 121, 0.07) 40%, transparent 72%)`
-              : `radial-gradient(640px circle at ${mousePos.x}% ${mousePos.y}%, rgba(167, 123, 67, 0.12), rgba(71, 123, 255, 0.05) 40%, transparent 68%)`,
-          }}
-        />
-
-        {/* Smooth Atmospheric Vignette */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background: isDark
-              ? 'linear-gradient(180deg, rgba(8,11,18,0.58) 0%, rgba(8,11,18,0.34) 48%, rgba(8,11,18,0.96) 100%)'
-              : 'linear-gradient(180deg, rgba(244,243,240,0.78) 0%, rgba(244,243,240,0.62) 48%, rgba(244,243,240,0.98) 100%)',
-          }}
-        />
-      </div>
-
-      {/* Selective Desktop 3D Wireframe Geometry */}
-      {animationsEnabled && (
-        <Suspense fallback={null}>
-          <HeroCanvas3D isDark={isDark} />
-        </Suspense>
-      )}
-
-      {/* Main Content */}
-      <div className="relative z-10 mx-auto my-auto w-full max-w-[1380px] px-5 sm:px-10">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left Editorial Column */}
-          <div className="lg:col-span-7">
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55 }}
-              className="flex flex-wrap items-center gap-3"
+        {/* Monumental Oversized Display Heading (80–120px on Desktop, fluid clamp on Mobile) */}
+        <div className="mt-8 sm:mt-10">
+          <div className="overflow-hidden">
+            <motion.h1
+              initial={animationsEnabled ? { y: '100%', opacity: 0 } : false}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.75, ease: EASE_EDITORIAL }}
+              className="font-display text-[clamp(2.55rem,10.8vw,7.75rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.045em] text-ivory"
             >
-              <LiquidGlassBadge tint="gold">
-                <span className="relative flex h-2 w-2">
-                  {profile.is_available && (
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  )}
-                  <span
-                    className={`relative inline-flex h-2 w-2 rounded-full ${
-                      profile.is_available ? 'bg-emerald-400' : 'bg-amber-400'
-                    }`}
-                  />
-                </span>
-                <span className="text-[11px] tracking-wide">{profile.availability_status}</span>
-              </LiquidGlassBadge>
+              <span className="block">{firstName}</span>
+              <span className="block text-ivory">{lastName}</span>
+            </motion.h1>
+          </div>
+        </div>
 
-              <LiquidGlassBadge>
-                <MapPin className="h-3.5 w-3.5 text-gold" />
-                <span className="text-[11px] text-slateMuted">{profile.location}</span>
-              </LiquidGlassBadge>
-            </motion.div>
+        {/* Asymmetric Editorial Composition: Left Narrative + Right Real Portrait */}
+        <div className="mt-10 grid items-start gap-10 border-t border-hairline pt-10 sm:mt-14 sm:pt-12 lg:grid-cols-12 lg:gap-14">
+          {/* Left Column (7 cols) */}
+          <motion.div
+            {...motionProps}
+            transition={{ duration: 0.65, delay: 0.14, ease: EASE_EDITORIAL }}
+            className="flex flex-col justify-between lg:col-span-7"
+          >
+            <div>
+              <p className="editorial-label text-ivory">
+                Flutter Developer &amp; Software Engineer
+              </p>
 
-            {/* Monumental Split-Line Name Reveal */}
-            <div className="mt-7 overflow-hidden">
-              <motion.h1
-                initial={{ y: '100%', opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-                className="font-display text-[clamp(3.3rem,8vw,6.6rem)] font-bold uppercase leading-[0.94] tracking-[-0.04em] text-ivory"
-              >
-                {firstName}
-                <span className="block text-gradient-gold">{lastName}</span>
-              </motion.h1>
+              <p className="mt-5 font-display text-[clamp(1.65rem,3.3vw,2.65rem)] font-semibold leading-[1.18] tracking-[-0.03em] text-ivory">
+                I build digital products that work beautifully, perform reliably and make a difference.
+              </p>
+
+              <p className="mt-6 max-w-xl text-base leading-[1.75] text-slateMuted sm:text-[17px]">
+                Transforming ideas into reliable, scalable and intuitive digital experiences through thoughtful engineering and modern mobile technologies.
+              </p>
             </div>
 
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.18 }}
-              className="mt-5 font-heading text-lg font-medium text-ivory sm:text-xl"
-            >
-              {profile.title}
-            </motion.p>
+            {/* Technology Indicators */}
+            <div className="mt-9 border-y border-hairline py-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="editorial-label">Core Stack</span>
+                <p className="font-mono text-xs tracking-wide text-ivory sm:text-[13px]">
+                  Flutter <span className="mx-1.5 text-slateMuted">/</span> Dart{' '}
+                  <span className="mx-1.5 text-slateMuted">/</span> Firebase{' '}
+                  <span className="mx-1.5 text-slateMuted">/</span> REST APIs
+                </p>
+              </div>
+            </div>
 
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.25 }}
-              className="mt-3 max-w-xl text-sm leading-relaxed text-slateMuted sm:text-base"
-            >
-              “{profile.tagline}”
-            </motion.p>
-
-            {/* Magnetic Liquid Glass CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.34 }}
-              className="mt-8 flex flex-wrap items-center gap-3.5"
-            >
-              <LiquidGlassButton href="#projects" variant="primary" className="px-7 py-3.5 text-xs uppercase tracking-[0.14em]">
-                Explore Projects
-                <ArrowUpRight className="h-4 w-4" />
-              </LiquidGlassButton>
-
-              <LiquidGlassButton
-                href={
-                  profile.resume_url ||
-                  'https://docs.google.com/document/d/1cBAR_wVhKjz10pbAlkoQP1ecrKS4_wnWjQUrHflze6w/edit?usp=sharing'
-                }
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={onResumeClick}
-                variant="glass"
-                className="px-6 py-3.5 text-xs uppercase tracking-[0.14em]"
+            {/* Primary & Secondary CTAs */}
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <a
+                href="#projects"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-ivory px-6 py-3.5 text-sm font-medium text-obsidian transition-opacity hover:opacity-85"
               >
-                <Download className="h-4 w-4 text-gold" />
-                Download Resume
-              </LiquidGlassButton>
+                Explore selected work
+                <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+              </a>
 
-              <LiquidGlassButton href="#contact" variant="ghost" className="px-5 py-3.5 text-xs uppercase tracking-[0.14em]">
-                <Mail className="h-4 w-4 text-electric" />
-                Let&apos;s Connect
-              </LiquidGlassButton>
-            </motion.div>
+              <a
+                href="#contact"
+                className="group inline-flex items-center gap-2 rounded-full border border-hairline bg-transparent px-6 py-3.5 text-sm font-medium text-ivory transition-colors hover:border-ivory"
+              >
+                Let&apos;s talk
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+            </div>
 
-            {/* Floating Technology Glass Badges */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.7, delay: 0.44 }}
-              className="mt-9 flex flex-wrap items-center gap-2"
-            >
-              <span className="mr-1 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-slateMuted">
-                <Sparkles className="h-3.5 w-3.5 text-electric" />
-                Stack
-              </span>
-              {FLOATING_STACK.map((tech) => (
-                <LiquidGlassBadge key={tech} className="px-3 py-1 font-mono text-[11px] text-slateMuted hover:text-ivory">
-                  {tech}
-                </LiquidGlassBadge>
-              ))}
-            </motion.div>
-          </div>
+            {/* Concise Editorial Facts */}
+            <div className="mt-12 grid grid-cols-2 gap-6 border-t border-hairline pt-7 sm:grid-cols-3">
+              <div>
+                <p className="font-display text-2xl font-bold text-ivory sm:text-3xl">4+ yrs</p>
+                <p className="mt-1 text-xs text-slateMuted">Total experience (4 yrs 9 mos)</p>
+              </div>
+              <div>
+                <p className="font-display text-2xl font-bold text-ivory sm:text-3xl">3.9 yrs</p>
+                <p className="mt-1 text-xs text-slateMuted">Dedicated Flutter engineering</p>
+              </div>
+              <div className="col-span-2 sm:col-span-1">
+                <p className="font-display text-2xl font-bold text-ivory sm:text-3xl">10+</p>
+                <p className="mt-1 text-xs text-slateMuted">Shipped Android &amp; iOS apps</p>
+              </div>
+            </div>
+          </motion.div>
 
-          {/* Right Refractive Liquid Glass Portrait Composition */}
+          {/* Right Column (5 cols): Editorial Portrait */}
           <motion.div
-            initial={{ opacity: 0, y: 26, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            initial={animationsEnabled ? { opacity: 0, y: 20 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.22, ease: EASE_EDITORIAL }}
             className="lg:col-span-5"
           >
-            <LiquidGlassCard
-              tint="gold"
-              tilt
-              data-cursor-label="PORTRAIT"
-              className="mx-auto max-w-md p-3.5 lg:ml-auto lg:mr-0"
-            >
-              <div className="group relative overflow-hidden rounded-[20px] bg-midnight">
-                <div className="relative aspect-[4/4.6] w-full overflow-hidden">
+            <div className="mx-auto max-w-md lg:ml-auto lg:mr-0">
+              <div className="overflow-hidden border border-hairline bg-midnight">
+                <div className="aspect-[3/4] w-full overflow-hidden">
                   <img
                     src={heroPortrait}
-                    alt={`${profile.name} — ${profile.title}`}
+                    alt={`${profile.name} — Flutter Developer & Software Engineer`}
                     width={1086}
                     height={1448}
                     fetchPriority="high"
-                    className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.02]"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080B12]/80 via-transparent to-transparent" />
-
-                  {/* Floating Translucent Glass Identity Pill Inside Portrait */}
-                  <div className="liquid-glass-elevated absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-2xl px-4 py-2.5">
-                    <div>
-                      <p className="font-display text-sm font-semibold text-ivory">{profile.name}</p>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
-                        Android · iOS · Flutter
-                      </p>
-                    </div>
-                    <span className="rounded-full bg-electric/20 px-2.5 py-1 font-mono text-[10px] font-semibold text-electric">
-                      2026
-                    </span>
-                  </div>
                 </div>
               </div>
-            </LiquidGlassCard>
+              <div className="mt-3 flex items-center justify-between text-xs text-slateMuted">
+                <span>{profile.name}</span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em]">
+                  {profile.location}
+                </span>
+              </div>
+            </div>
           </motion.div>
         </div>
-
-        {/* Refractive Liquid Glass KPI Bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.5 }}
-          className="mt-12 lg:mt-16"
-        >
-          <LiquidGlassPanel className="grid grid-cols-2 divide-y divide-hairline p-2 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-            {(profile.stats || []).slice(0, 4).map((stat) => (
-              <div key={stat.label} className="px-5 py-4 text-center sm:text-left">
-                <p className="font-display text-2xl font-bold tracking-tight text-ivory sm:text-3xl">
-                  {stat.value}
-                </p>
-                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-slateMuted">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
-          </LiquidGlassPanel>
-        </motion.div>
-      </div>
-
-      {/* Scroll Cue */}
-      <div className="relative z-10 mx-auto mt-10 flex w-full max-w-[1380px] items-center justify-between px-5 sm:px-10">
-        <a
-          href="#about"
-          className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.24em] text-slateMuted transition-colors hover:text-gold"
-        >
-          <ArrowDownRight className="h-3.5 w-3.5 text-gold" />
-          Scroll to Explore
-        </a>
-        <span className="hidden font-mono text-[10px] uppercase tracking-[0.22em] text-slateMuted sm:inline">
-          Liquid Glass · Editorial Architecture
-        </span>
       </div>
     </section>
   );

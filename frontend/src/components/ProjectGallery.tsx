@@ -30,86 +30,62 @@ export const ProjectGallery: React.FC<ProjectGalleryProps> = ({ project }) => {
 
   if (images.length === 0) {
     return (
-      <div className="overflow-hidden rounded-3xl border border-white/10">
-        <ProjectVisual project={project} className="h-80 sm:h-96" />
+      <div className="overflow-hidden border border-hairline">
+        <ProjectVisual project={project} className="aspect-[16/9]" />
       </div>
     );
   }
 
   const activeUrl = images[activeIndex] || images[0];
   const isConcept = activeUrl.includes('promotional_mockup');
-  const accent = project.accent_color || '#B68B50';
 
   return (
     <div>
-      {/* Main Showcase Stage */}
-      <div
-        className="group relative overflow-hidden rounded-3xl border bg-midnight shadow-card"
-        style={{ borderColor: `${accent}44` }}
-      >
+      <div className="group relative overflow-hidden border border-hairline bg-midnight">
         <div
-          className={`relative w-full overflow-hidden bg-obsidian ${
-            isConcept ? 'aspect-[16/9]' : 'flex min-h-[420px] max-h-[600px] items-center justify-center bg-gradient-to-br from-[#101624] via-[#0A0F1A] to-[#080B12] p-6 sm:p-8'
+          className={`relative w-full overflow-hidden ${
+            isConcept
+              ? 'aspect-[16/9]'
+              : 'flex min-h-[380px] max-h-[600px] items-center justify-center bg-midnight p-6 sm:p-10'
           }`}
         >
-          {!isConcept && (
-            <div
-              className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl opacity-35"
-              style={{ background: `radial-gradient(circle, ${accent} 0%, transparent 70%)` }}
-            />
-          )}
           <AnimatePresence mode="wait">
             <motion.img
               key={activeUrl}
               src={activeUrl}
               alt={`${project.title} — visual ${activeIndex + 1}`}
-              initial={{ opacity: 0, scale: 1.02 }}
-              animate={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.35 }}
+              transition={{ duration: 0.25 }}
               className={
                 isConcept
                   ? 'h-full w-full object-cover'
-                  : 'relative z-10 max-h-[540px] w-auto rounded-2xl border border-white/15 object-contain shadow-2xl'
+                  : 'max-h-[540px] w-auto rounded-2xl border border-hairline object-contain shadow-card'
               }
             />
           </AnimatePresence>
 
-          {/* Subtle vignette */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/55 via-transparent to-transparent" />
+          <span className="absolute left-4 top-4 border border-hairline bg-obsidian/90 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ivory">
+            {isConcept ? 'Promotional Concept' : `Screen ${activeIndex + 1} / ${images.length}`}
+          </span>
 
-          {/* Badge: Concept Showcase vs App Screenshot */}
-          <div className="absolute left-4 top-4 z-10 flex items-center gap-2">
-            <span
-              className="rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-widest backdrop-blur-md"
-              style={{
-                borderColor: `${accent}66`,
-                backgroundColor: 'rgba(8, 11, 18, 0.78)',
-                color: accent === '#2563EB' ? '#93C5FD' : '#D8B779',
-              }}
-            >
-              {isConcept ? 'Promotional Concept' : `Screen ${activeIndex + 1} / ${images.length}`}
-            </span>
-          </div>
-
-          {/* Lightbox Expand Button */}
           <button
             type="button"
             onClick={() => setLightboxOpen(true)}
             aria-label="Inspect full-size visual"
-            className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-obsidian/75 text-ivory backdrop-blur-md transition-all hover:scale-105 hover:border-gold hover:text-gold-light"
+            className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-obsidian/90 text-ivory transition-colors hover:border-ivory"
           >
             <Expand className="h-4 w-4" />
           </button>
 
-          {/* Prev/Next Controls when multiple images */}
           {images.length > 1 && (
             <>
               <button
                 type="button"
                 onClick={() => setActiveIndex((i) => (i - 1 + images.length) % images.length)}
                 aria-label="Previous image"
-                className="absolute left-4 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-obsidian/75 text-ivory backdrop-blur-md transition-opacity hover:border-gold sm:opacity-0 sm:group-hover:opacity-100"
+                className="absolute left-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-hairline bg-obsidian/90 text-ivory transition-colors hover:border-ivory"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -117,7 +93,7 @@ export const ProjectGallery: React.FC<ProjectGalleryProps> = ({ project }) => {
                 type="button"
                 onClick={() => setActiveIndex((i) => (i + 1) % images.length)}
                 aria-label="Next image"
-                className="absolute right-4 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-obsidian/75 text-ivory backdrop-blur-md transition-opacity hover:border-gold sm:opacity-0 sm:group-hover:opacity-100"
+                className="absolute right-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-hairline bg-obsidian/90 text-ivory transition-colors hover:border-ivory"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -126,26 +102,23 @@ export const ProjectGallery: React.FC<ProjectGalleryProps> = ({ project }) => {
         </div>
       </div>
 
-      {/* Thumbnail Strip */}
       {images.length > 1 && (
-        <div className="mt-4 flex gap-3 overflow-x-auto pb-2">
+        <div className="no-scrollbar mt-4 flex gap-3 overflow-x-auto pb-2">
           {images.map((imgUrl, idx) => (
             <button
               key={imgUrl}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              className={`relative h-20 w-32 shrink-0 overflow-hidden rounded-xl border transition-all ${
-                activeIndex === idx ? 'ring-2' : 'border-white/10 opacity-65 hover:opacity-100'
+              className={`h-20 w-24 shrink-0 overflow-hidden border transition-opacity ${
+                activeIndex === idx ? 'border-ivory opacity-100' : 'border-hairline opacity-60 hover:opacity-100'
               }`}
-              style={activeIndex === idx ? { borderColor: accent, boxShadow: `0 0 0 2px ${accent}55` } : undefined}
             >
-              <img src={imgUrl} alt={`${project.title} thumbnail ${idx + 1}`} loading="lazy" className="h-full w-full object-cover" />
+              <img src={imgUrl} alt={`${project.title} thumbnail ${idx + 1}`} loading="lazy" className="h-full w-full object-cover object-top" />
             </button>
           ))}
         </div>
       )}
 
-      {/* Fullscreen Lightbox */}
       <AnimatePresence>
         {lightboxOpen && (
           <motion.div
@@ -153,24 +126,21 @@ export const ProjectGallery: React.FC<ProjectGalleryProps> = ({ project }) => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setLightboxOpen(false)}
-            className="fixed inset-0 z-[120] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-[120] flex items-center justify-center bg-[#171717]/90 p-4 backdrop-blur-sm"
           >
             <button
               type="button"
               onClick={() => setLightboxOpen(false)}
               aria-label="Close lightbox"
-              className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-obsidian/80 text-ivory hover:border-gold"
+              className="absolute right-6 top-6 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#171717] text-[#F5F3EE]"
             >
               <X className="h-5 w-5" />
             </button>
-            <motion.img
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
+            <img
               src={activeUrl}
               alt={`${project.title} full view`}
               onClick={(e) => e.stopPropagation()}
-              className="max-h-[88vh] max-w-[92vw] rounded-2xl border border-white/15 object-contain shadow-2xl"
+              className="max-h-[88vh] max-w-[92vw] rounded-lg object-contain"
             />
           </motion.div>
         )}

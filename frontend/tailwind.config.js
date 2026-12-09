@@ -5,6 +5,7 @@ export default {
   theme: {
     extend: {
       colors: {
+        /* Semantic editorial tokens — mapped to Warm Ivory (#F5F3EE) by default */
         obsidian: 'var(--bg-primary)',
         midnight: 'var(--bg-secondary)',
         surface: 'var(--bg-surface)',
@@ -12,27 +13,29 @@ export default {
         ivory: 'var(--text-primary)',
         slateMuted: 'var(--text-secondary)',
         hairline: 'var(--border-subtle)',
-        electric: '#477BFF',
+        paper: '#F5F3EE',
+        stoneWarm: '#EBE8E1',
+        ink: '#171717',
+        inkMuted: '#77756F',
+        rule: '#D9D5CB',
+        electric: '#171717',
         gold: {
           DEFAULT: 'var(--color-accent)',
           light: 'var(--color-accent-soft)',
-          dark: '#8C6835',
+          dark: '#6F5532',
           muted: 'var(--color-accent-muted)',
         },
       },
       fontFamily: {
-        display: ['"Space Grotesk"', '"Sora"', 'sans-serif'],
-        heading: ['"Sora"', '"Space Grotesk"', 'sans-serif'],
-        sans: ['"Inter"', '"Manrope"', 'system-ui', 'sans-serif'],
+        display: ['"Manrope"', '"Inter"', 'system-ui', 'sans-serif'],
+        heading: ['"Manrope"', '"DM Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Inter"', '"DM Sans"', 'system-ui', 'sans-serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       boxShadow: {
-        goldGlow: 'var(--shadow-accent)',
+        goldGlow: 'var(--shadow-subtle)',
         card: 'var(--shadow-elevated)',
-        liquid: 'var(--shadow-liquid)',
-      },
-      backgroundImage: {
-        'radial-gold': 'radial-gradient(circle at center, var(--color-accent-muted) 0%, transparent 70%)',
+        liquid: 'var(--shadow-subtle)',
       },
     },
   },

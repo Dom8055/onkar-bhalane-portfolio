@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /admin/
 
-Sitemap: https://onkarbhalane.dev/sitemap.xml
+Sitemap: https://onkar-bhalane.vercel.app/sitemap.xml

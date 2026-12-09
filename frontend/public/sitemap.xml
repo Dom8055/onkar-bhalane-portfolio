@@ -1,62 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://onkarbhalane.dev/</loc>
+    <loc>https://onkar-bhalane.vercel.app/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://onkarbhalane.dev/projects/purti-super-bazar</loc>
+    <loc>https://onkar-bhalane.vercel.app/projects/purti-super-bazar</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://onkarbhalane.dev/projects/purti-delivery-partner</loc>
+    <loc>https://onkar-bhalane.vercel.app/projects/sacred-vista</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://onkarbhalane.dev/projects/insta-wash-clean</loc>
+    <loc>https://onkar-bhalane.vercel.app/projects/purti-delivery-partner</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://onkarbhalane.dev/projects/healthcare-appointment-platform</loc>
+    <loc>https://onkar-bhalane.vercel.app/projects/insta-wash-clean</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://onkarbhalane.dev/projects/nfpl-finance</loc>
+    <loc>https://onkar-bhalane.vercel.app/projects/healthcare-appointment-platform</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://onkarbhalane.dev/projects/peevee-bidding-platform</loc>
+    <loc>https://onkar-bhalane.vercel.app/projects/nfpl-finance</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://onkarbhalane.dev/projects/niyojak</loc>
+    <loc>https://onkar-bhalane.vercel.app/projects/peevee-bidding-platform</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://onkarbhalane.dev/projects/vidyamate-school-erp</loc>
+    <loc>https://onkar-bhalane.vercel.app/projects/niyojak</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://onkarbhalane.dev/projects/toiloo</loc>
+    <loc>https://onkar-bhalane.vercel.app/projects/vidyamate-school-erp</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://onkarbhalane.dev/projects/mass-screening</loc>
+    <loc>https://onkar-bhalane.vercel.app/projects/toiloo</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://onkarbhalane.dev/projects/gotmare-matrimonial-rvb-matrimony</loc>
+    <loc>https://onkar-bhalane.vercel.app/projects/mass-screening</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://onkar-bhalane.vercel.app/projects/gotmare-matrimonial-rvb-matrimony</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

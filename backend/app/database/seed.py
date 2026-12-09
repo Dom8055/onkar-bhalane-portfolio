@@ -813,6 +813,42 @@ async def seed_database(db: Any) -> None:
             settings_patch["updated_at"] = ts
             await db.website_settings.update_one({"_id": settings_doc["_id"]}, {"$set": settings_patch})
 
+    # Ensure Sacred Vista exists in seeded/live portfolios without duplicating
+    if await db.projects.count_documents({"slug": "sacred-vista"}) == 0:
+        await db.projects.insert_one(
+            {
+                "title": "Sacred Vista",
+                "slug": "sacred-vista",
+                "subtitle": "Wildlife Safari & Travel Platform",
+                "category": "Travel & Web",
+                "industry_badge": "WILDLIFE SAFARI · TRAVEL PLATFORM",
+                "short_description": "Responsive wildlife safari and travel discovery web platform for exploring safari packages and submitting tailored booking inquiries.",
+                "full_description": (
+                    "Sacred Vista is a responsive travel and wildlife safari platform crafted to showcase curated "
+                    "safari packages, destination discovery, and streamlined booking inquiries across desktop and mobile."
+                ),
+                "contribution": [
+                    "Built responsive package discovery views and structured safari package presentations.",
+                    "Implemented inquiry booking flows for seamless traveler consultation requests.",
+                    "Engineered clean, fast-loading responsive layouts across desktop, tablet, and mobile viewports.",
+                ],
+                "technologies": ["React", "JavaScript", "Responsive UI", "REST API"],
+                "cover_image": "",
+                "gallery_images": [],
+                "google_play_url": "",
+                "app_store_url": "",
+                "github_url": "",
+                "live_url": "",
+                "extra_links": [],
+                "is_featured": True,
+                "is_published": True,
+                "order": 2,
+                "accent_color": "#171717",
+                "created_at": ts,
+                "updated_at": ts,
+            }
+        )
+
     # 10. Deduplicate collections in case concurrent serverless cold starts seeded twice
     async def dedupe_collection(col: Any, key_fields: tuple) -> None:
         seen = set()
